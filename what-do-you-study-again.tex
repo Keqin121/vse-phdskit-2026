@@ -1,0 +1,187 @@
+\documentclass[aspectratio=169]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{mathpazo}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=0pt,text margin right=0pt}
+\definecolor{paper}{HTML}{FAF4E8}
+\definecolor{ink}{HTML}{233B38}
+\definecolor{pine}{HTML}{184F46}
+\definecolor{mint}{HTML}{ACCCB5}
+\definecolor{orange}{HTML}{D8855E}
+\definecolor{toast}{HTML}{E8C899}
+\setbeamercolor{background canvas}{bg=paper}
+\title{What do you study again?}
+
+% Both frames use the same 16 x 9 coordinate system.
+\newenvironment{scene}{\begin{tikzpicture}[remember picture,overlay,
+  shift={(current page.south west)},x=1cm,y=1cm,
+  line cap=round,line join=round,draw=ink,text=ink]}
+  {\end{tikzpicture}}
+\tikzset{outline/.style={draw=ink,line width=1.1pt}}
+\newcommand{\speaker}[4]{%
+  \node[anchor=west,font=\sffamily\bfseries\scriptsize,text=pine] at (#1,7.25) {#2};
+  \node[anchor=north west,align=left,text width=#3,font=\rmfamily\fontsize{23}{27}\selectfont]
+    at (#1,6.88) {#4};}
+
+
+% The luggage tag is also the location cue on arrival.
+\newcommand{\arrivalbag}[3]{%
+  % The flight path and city tag share the silent arrival overlay.
+  \fill[pine] (2.8,5.45) circle (.075);
+  \node[below,text=pine,font=\rmfamily\itshape\large] at (2.8,5.34) {Vancouver};
+  \draw[pine!65,line width=1pt,dash pattern=on 3pt off 4pt]
+    (2.95,5.50) .. controls (5.7,6.85) and (8.75,7.14) .. (11.15,6.35);
+  \begin{scope}[shift={(11.78,6.15)},rotate=-18]
+    \fill[pine,rounded corners=.6pt] (.80,0)
+      .. controls (.68,.12) and (.38,.10) .. (.17,.10)
+      -- (-.20,.66) -- (-.38,.66) -- (-.23,.10)
+      -- (-.54,.07) -- (-.71,.27) -- (-.81,.27) -- (-.73,0)
+      -- (-.81,-.27) -- (-.71,-.27) -- (-.54,-.07)
+      -- (-.23,-.10) -- (-.38,-.66) -- (-.20,-.66)
+      -- (.17,-.10) .. controls (.38,-.10) and (.68,-.12) .. (.80,0);
+  \end{scope}
+  \begin{scope}[shift={(13.53,1.45)}]
+    \draw[outline,rounded corners=2pt] (-.28,.72) -- (-.28,1.00) -- (.28,1.00) -- (.28,.72);
+    \filldraw[outline,fill=#2,rounded corners=4pt] (-1.02,-.67) rectangle (1.02,.74);
+    \foreach \x in {-.72,.72} \fill[#3] (\x-.045,-.66) rectangle (\x+.045,.73);
+    \draw[ink] (.24,.90) -- (-.63,.32);
+    \begin{scope}[rotate=5]
+      \filldraw[outline,fill=paper] (-1,.06) -- (-.75,.37) -- (1.18,.37)
+        -- (1.18,-.22) -- (-.75,-.22) -- cycle;
+      \fill[ink] (-.80,.07) circle (.035);
+      \node[font=\rmfamily\itshape\small] at (.21,.065) {#1};
+    \end{scope}
+  \end{scope}}
+
+\begin{document}
+\begin{frame}[plain]
+\begin{scene}
+  \fill[pine] (0,0) rectangle (16,9);
+  \node[anchor=west,text=paper,font=\sffamily\small] at (1.05,7.8)
+    {VSE \enspace/\enspace Upper-years skit};
+  \node[anchor=west,align=left,text=paper,font=\rmfamily\fontsize{42}{44}\selectfont]
+    at (1.0,4.65) {What do you\\study again?};
+  % A handwritten luggage tag, still tied to the case.
+  \begin{scope}[shift={(12.1,3.5)},rotate=-10]
+    \draw[paper,line width=3pt,rounded corners=5pt] (-.68,1.5) -- (-.68,2.08)
+      -- (.68,2.08) -- (.68,1.5);
+    \filldraw[fill=orange,outline,rounded corners=8pt] (-2,-1.55) rectangle (2,1.55);
+    \foreach \x in {-1.42,1.42}
+      \fill[toast] (\x-.075,-1.54) rectangle (\x+.075,1.54);
+    \draw[ink,thin] (.54,1.93) .. controls (1.4,1.65) and (.35,1.48) .. (.60,1.2);
+    \begin{scope}[shift={(.60,1.2)},rotate=17]
+      \filldraw[fill=paper,outline] (0,.13) -- (.39,.36) -- (1.44,.36)
+        -- (1.44,-.36) -- (.39,-.36) -- (0,-.13) -- cycle;
+      \fill[ink] (.15,0) circle (.044);
+      \node[font=\rmfamily\itshape\normalsize] at (.87,0) {Home};
+    \end{scope}
+  \end{scope}
+\end{scene}
+\end{frame}
+
+% One scene, four clicks through the conversation. The last click is the uncle's reaction.
+\begin{frame}[plain]
+\begin{scene}
+  \only<2>{\speaker{1.15}{UNCLE}{8cm}{What's the PhD in again?}}
+  \only<3>{\speaker{8.55}{STUDENT}{6.8cm}{Economics.}}
+  \only<4>{\speaker{1.15}{UNCLE}{8cm}{Oh, right. What part?}}
+  \only<5>{\speaker{8.55}{STUDENT}{6.8cm}{Caste and religion\\in India.}}
+
+  % Uncle, in glasses. His cup stops halfway up on the last beat.
+  \begin{scope}[shift={(4.4,2.7)}]
+    \filldraw[outline,fill=toast] (0,0) circle (1.12);
+    \draw[outline] (-.90,.27) -- (-.53,.19);
+    \foreach \x in {-.22,.57}
+      \draw[outline,rounded corners=2pt] (\x-.28,.36) rectangle (\x+.26,-.01);
+    \draw[outline] (.04,.22) -- (.29,.22);
+    \foreach \x in {-.13,.67} \fill[ink] (\x,.16) circle (.06);
+    \alt<6>{\draw[outline] (.14,-.30) -- (.39,-.30);}
+      {\alt<3-4>{% He remembers now.
+        \draw[outline] (.04,-.23) .. controls (.16,-.48) and (.43,-.48) .. (.54,-.20);}
+        {\draw[outline] (.13,-.27) .. controls (.25,-.36) .. (.40,-.25);}}
+    \alt<6>{\def\cuplift{5mm}}{\def\cuplift{0mm}}
+    \begin{scope}[yshift=\cuplift]
+      \draw[outline,fill=paper] (1.73,-.88) circle (.15);
+      \filldraw[outline,fill=orange,rounded corners=2pt] (1.24,-1.11) rectangle (1.70,-.72);
+      \draw[outline] (.87,-.51) .. controls (1.03,-.88) .. (1.36,-.88);
+    \end{scope}
+  \end{scope}
+  % Student, still wearing a scarf.
+  \begin{scope}[shift={(11.3,2.66)}]
+    \filldraw[outline,fill=mint] (0,0) circle (1.08);
+    \foreach \x in {-.71,-.18} \fill[ink] (\x,.16) circle (.066);
+    \draw[outline] (-.57,-.24) .. controls (-.45,-.30) .. (-.34,-.23);
+    \filldraw[outline,fill=pine] (.34,-.84) -- (.63,-.75) -- (.94,-1.35) --
+      (.63,-1.42) -- cycle;
+    \filldraw[outline,fill=pine] (-.82,-.64) .. controls (-.16,-.91) .. (.86,-.57)
+      -- (.80,-.84) .. controls (0,-1.12) .. (-.71,-.88) -- cycle;
+  \end{scope}
+  \draw[ink,line width=1pt] (1.1,1.56) -- (14.9,1.56);
+  \only<1>{\arrivalbag{Mexico City}{orange}{toast}}
+\end{scene}
+\end{frame}
+
+% A different student arrives. Mum is looking at a photo of the apartment.
+\begin{frame}[plain]
+\begin{scene}
+  \only<2>{\speaker{1.15}{MUM}{9.8cm}{How much is the rent?}}
+  \only<3>{\speaker{6.4}{STUDENT}{9.1cm}{In Vancouver?\\Twenty-two hundred a month.}}
+  \only<4>{\speaker{1.15}{MUM}{9cm}{Why is it so expensive?}}
+  \only<5>{\speaker{4.95}{STUDENT}{10.8cm}{Well, it all started with\\the Protestant Reformation.}}
+  \only<6>{\speaker{1.15}{MUM}{8cm}{What?}}
+  \only<7>{\speaker{6.4}{STUDENT}{9.1cm}{Actually, let me go back a little further.}}
+
+  % Mum and the photo she is holding up.
+  \begin{scope}[shift={(4.0,2.65)}]
+    \filldraw[outline,fill=pine] (-.74,.76) circle (.43);
+    \filldraw[outline,fill=orange!65!paper] (0,0) circle (1.07);
+    \foreach \x in {.12,.65} \fill[ink] (\x,.15) circle (.06);
+    \draw[outline] (.30,-.31) -- (.51,-.32);
+    % On "What?" she lowers the photo to look directly at the student.
+    \alt<6-7>{\def\photoangle{-24}}{\def\photoangle{0}}
+    % Keep the inner brow level. Lift the outer brow from its resting pose.
+    \draw[ink,line width=.9pt] (-.04,.34) .. controls (.08,.37) .. (.24,.34);
+    \alt<6-7>{
+      \draw[ink,line width=.9pt] (.43,.49) .. controls (.56,.62) and (.69,.62) .. (.79,.55);
+    }{
+      \draw[ink,line width=.9pt] (.47,.34) .. controls (.60,.38) .. (.76,.34);
+    }
+    \begin{scope}[rotate around={\photoangle:(.77,-.62)}]
+    \begin{scope}[shift={(1.5,-.28)},rotate=-9]
+      \filldraw[outline,fill=paper] (-.57,-.48) rectangle (.57,.48);
+      \fill[mint] (-.46,-.29) rectangle (.46,.38);
+      \draw[ink,thin] (-.38,-.22) -- (-.38,.08) -- (-.08,.29) -- (.22,.08)
+        -- (.22,-.22) -- cycle;
+      \draw[ink,thin] (-.13,-.22) rectangle (-.02,-.04);
+    \end{scope}
+    \draw[outline] (.77,-.62) .. controls (1,-.83) .. (1.26,-.66);
+    \end{scope}
+  \end{scope}
+
+  % The historian has a wool cap and carries a green case.
+  \begin{scope}[shift={(10.6,2.65)}]
+    \filldraw[outline,fill=toast] (0,0) circle (1.06);
+    \filldraw[outline,fill=pine] (-.98,.43) arc[start angle=157,end angle=23,radius=1.065]
+      -- cycle;
+    \filldraw[outline,fill=mint,rounded corners=2pt] (-1.03,.37) rectangle (1.03,.60);
+    \foreach \x in {-.67,-.16} \fill[ink] (\x,.08) circle (.062);
+    \draw[outline] (-.53,-.31) .. controls (-.39,-.37) .. (-.28,-.28);
+  \end{scope}
+  \draw[ink,line width=1pt] (1.1,1.56) -- (14.9,1.56);
+  \only<1>{\arrivalbag{London}{pine}{mint}}
+
+  % The folded map opens across the table with the final line.
+  \only<7>{
+    \begin{scope}[shift={(8.1,1.83)},rotate=3]
+      \filldraw[outline,fill=toast!40!paper] (-2.06,-.36) -- (-.73,-.58)
+        -- (.69,-.30) -- (2.02,-.53) -- (2.02,.73) -- (.69,.96)
+        -- (-.73,.68) -- (-2.06,.9) -- cycle;
+      \draw[mint!65!pine,line width=2pt] (-1.96,.38) .. controls (-1.3,.72)
+        and (-1.1,-.03) .. (-.57,.26) .. controls (.08,.56) and (.37,.05) ..
+        (.86,.22) .. controls (1.36,.43) and (1.51,.02) .. (1.93,.11);
+      \draw[ink!50,thin] (-.73,-.58) -- (-.73,.68) (.69,-.30) -- (.69,.96);
+    \end{scope}}
+\end{scene}
+\end{frame}
+\end{document}

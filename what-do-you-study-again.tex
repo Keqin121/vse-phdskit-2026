@@ -184,4 +184,313 @@
     \end{scope}}
 \end{scene}
 \end{frame}
+
+% India. Give the second question a beat before cutting to the student.
+\begingroup
+\newcommand{\indiastudenthead}[1]{%
+  \colorlet{indiastudentskin}{#1}
+  \path[outline,fill=indiastudentskin] (0,0) circle (1.08);
+  \path[outline,fill=pine] (-1.01,.38)
+    arc[start angle=159,end angle=40,radius=1.08]
+    .. controls (.49,.54) and (.17,.69) .. (-.10,.48)
+    .. controls (-.42,.35) and (-.66,.59) .. (-.83,.35) -- cycle;
+}
+\newcommand{\indiastudentexpression}[1][(.34,-.27) -- (.59,-.27)]{%
+  \foreach \x in {.08,.62} \fill[ink] (\x,.13) circle (.063);
+  \draw[outline] #1;
+}
+
+\begin{frame}[plain]
+\begin{scene}
+  \only<1-3>{
+    \only<2>{\speaker{1.15}{FATHER}{10.8cm}{What impact does\\your research have?}}
+    \only<3>{\speaker{1.15}{FATHER}{13.7cm}{Will policy makers read it?}}
+
+    \begin{scope}[shift={(4.3,2.68)}]
+      \path[outline,fill=toast] (0,0) circle (1.10);
+      \path[outline,fill=pine!70!paper] (-1.05,.33)
+        arc[start angle=162,end angle=57,radius=1.10]
+        .. controls (.22,.70) and (-.35,.83) .. (-.67,.52)
+        .. controls (-.77,.40) and (-.86,.31) .. (-1.05,.33);
+      \foreach \x in {.08,.61} \fill[ink] (\x,.14) circle (.06);
+      \fill[pine] (.36,-.09)
+        .. controls (.23,-.02) and (.11,-.10) .. (.02,-.17)
+        .. controls (.13,-.23) and (.25,-.23) .. (.36,-.17)
+        .. controls (.47,-.23) and (.63,-.23) .. (.73,-.17)
+        .. controls (.60,-.10) and (.49,-.02) .. (.36,-.09);
+      \draw[outline] (.26,-.33) .. controls (.35,-.38) .. (.48,-.32);
+    \end{scope}
+    \begin{scope}[shift={(11.3,2.66)},xscale=-1]
+      \indiastudenthead{mint}
+      \indiastudentexpression
+    \end{scope}
+    \draw[ink,line width=1pt] (1.1,1.56) -- (14.9,1.56);
+    \only<1>{\arrivalbag{India}{orange}{toast}}
+  }
+
+  % Silent reaction.
+  \only<4>{
+    \definecolor{shirtblue}{HTML}{BDD6DE}
+    \definecolor{swingyellow}{HTML}{CAAA62}
+    \definecolor{pooltile}{HTML}{B3D0D3}
+    \definecolor{kitchendoor}{HTML}{352938}
+    \colorlet{metal}{shirtblue!52!paper}
+    \colorlet{denim}{pooltile!25!ink}
+    \colorlet{kitchenwall}{orange!29!ink}
+    \colorlet{kitchenfloor}{orange!17!kitchendoor}
+
+    % Three panels in reference coordinates.
+    \begin{scope}[shift={(3.694,8.730)},x=.0117cm,y=-.0117cm]
+      \fill[paper] (0,0) rectangle (736,723);
+
+      % Swing.
+      \begin{scope}
+        \clip (0,0) rectangle (736,358);
+        \fill[mint!71!pine] (0,0) rectangle (736,358);
+        \fill[mint!79!ink,opacity=.21] (-8,181)
+          .. controls (145,163) and (308,187) .. (459,172)
+          .. controls (557,163) and (675,168) .. (744,143) -- (744,362) -- (-8,362) -- cycle;
+        \fill[metal!63!mint] (0,0) -- (736,0) -- (736,15)
+          .. controls (566,13) and (429,6) .. (223,9)
+          .. controls (150,10) and (72,15) .. (0,12) -- cycle;
+        \foreach \px/\py/\rx/\ry in {
+          35/96/14/3,80/127/7/2,146/70/10/3,173/109/5/2,
+          392/43/13/3,419/91/9/3,455/73/6/2,502/45/11/3,
+          572/84/10/2,652/72/13/3,717/59/8/2,701/161/7/3,
+          586/199/12/4,649/232/8/3,694/301/12/3,546/271/9/3
+        }{
+          \fill[paper,opacity=.20] (\px,\py) ellipse [x radius=\rx*.0117cm,y radius=\ry*.0117cm];
+        }
+        % Swing structure behind the cushion.
+        \draw[metal!63!ink,line width=5.4pt] (-10,251) -- (470,130);
+        \draw[metal,line width=3.7pt] (-10,248) -- (470,127);
+        \draw[metal!70!ink,line width=1.25pt] (44,246) -- (48,280) (389,152) -- (407,202);
+        \draw[metal!63!ink,line width=5.8pt] (489,-16) -- (437,189);
+        \draw[metal,line width=4.2pt] (487,-16) -- (435,189);
+        \draw[metal!50!paper,line width=1.3pt] (533,-10) -- (513,166) -- (470,160);
+        \draw[metal!62!paper,line width=4.3pt] (447,299)
+          .. controls (565,312) and (639,331) .. (733,359);
+
+        \path[outline,fill=swingyellow] (-9,298)
+          .. controls (132,267) and (355,221) .. (473,189)
+          .. controls (490,184) and (501,193) .. (504,211) -- (506,365) -- (-9,365) -- cycle;
+        \draw[swingyellow!64!paper,line width=1.4pt] (-7,304)
+          .. controls (194,258) and (393,217) .. (482,193);
+        % Shirt and foreground arm.
+        \begin{scope}[shift={(303,0)},xscale=.80,shift={(-303,0)}]
+          \path[outline,fill=shirtblue] (269,111)
+            .. controls (246,127) and (225,135) .. (207,146)
+            .. controls (180,160) and (166,194) .. (171,225)
+            .. controls (175,258) and (185,297) .. (207,329) -- (221,364) -- (435,364)
+            .. controls (427,327) and (420,286) .. (416,249)
+            .. controls (412,208) and (388,176) .. (351,151) -- (322,119) -- cycle;
+          \fill[shirtblue!73!pine] (239,153)
+            .. controls (248,199) and (225,235) .. (238,274)
+            .. controls (252,317) and (282,341) .. (286,362)
+            -- (222,362) .. controls (196,321) and (181,267) .. (185,214)
+            .. controls (185,183) and (213,162) .. (239,153);
+          \path[outline,fill=shirtblue!85!paper] (272,115)
+            -- (300,148) -- (282,177) -- (254,140) -- cycle;
+          \path[outline,fill=shirtblue!86!paper] (306,149)
+            -- (326,121) -- (353,154) -- (330,177) -- cycle;
+          \draw[shirtblue!35!ink,line width=.8pt] (310,166)
+            .. controls (327,220) and (328,276) .. (360,352);
+          \draw[shirtblue!55!ink,line width=.62pt] (257,197)
+            .. controls (251,235) and (263,269) .. (280,306)
+            (346,212) -- (382,210) -- (389,258) -- (355,264);
+          \path[outline,fill=mint!88!ink] (214,312)
+            .. controls (234,303) and (256,306) .. (280,300)
+            .. controls (292,320) and (298,340) .. (307,362) -- (227,362) -- cycle;
+        \end{scope}
+        \begin{scope}[shift={(303,66)},x=1cm,y=1cm,scale=.78]
+          \indiastudenthead{mint!82!shirtblue}
+          \scoped[shift={(.15,-.04)}]{\indiastudentexpression[(.33,-.29)
+              .. controls (.40,-.215) and (.53,-.215) .. (.60,-.29)]}
+        \end{scope}
+        % Foreground swing supports.
+        \filldraw[draw=metal!42!ink,line width=.6pt,fill=metal] (82,-7)
+          -- (124,-7) -- (188,364) -- (144,364) -- cycle;
+        \fill[metal!74!ink] (116,-6) -- (124,-6) -- (188,364) -- (177,364) -- cycle;
+        \draw[metal!41!ink,line width=.65pt] (97,34) -- (101,59);
+        \filldraw[draw=metal!42!ink,line width=.7pt,fill=metal] (643,-6)
+          -- (671,-6) -- (748,362) -- (715,362) -- cycle;
+        \draw[metal!47!ink,line width=.75pt] (607,-6) -- (644,362);
+        \draw[metal!60!paper,line width=.85pt] (606,-6) -- (642,362) (630,244) -- (645,228);
+      \end{scope}
+
+      % Kitchen.
+      \begin{scope}[shift={(0,365)}]
+        \clip (0,0) rectangle (365,358);
+        \fill[kitchenwall] (0,0) rectangle (365,358);
+        \fill[toast!48!kitchenwall,opacity=.60] (108,0) -- (365,0) -- (365,247) -- (186,204) -- cycle;
+        \foreach \px in {70,97,...,232}{
+          \foreach \py in {28,53,...,178}{
+            \draw[toast!40!kitchenwall,opacity=.23,line width=.48pt]
+              (\px,\py) .. controls (\px-8,\py-7) and (\px+8,\py-10) .. (\px+10,\py-2);
+          }
+        }
+        \fill[kitchenfloor] (-4,251) -- (368,232) -- (368,360) -- (-4,360) -- cycle;
+        \draw[toast!36!kitchenfloor,opacity=.34,line width=.65pt]
+          (0,302) -- (365,265) (0,344) -- (365,297);
+        \fill[kitchendoor] (0,0) rectangle (61,358);
+        \fill[orange!23!kitchendoor] (5,0) rectangle (25,358);
+        \fill[ink!78!kitchendoor] (31,0) rectangle (61,324);
+        \draw[orange!47!kitchendoor,line width=.72pt] (25,0) -- (25,358);
+        % Refrigerator and light.
+        \path[outline,fill=toast!56!kitchenwall] (249,23)
+          .. controls (272,18) and (330,18) .. (372,20) -- (372,228) -- (247,231) -- cycle;
+        \fill[toast!77!kitchenwall] (258,25) -- (374,24) -- (374,96) -- (285,82) -- cycle;
+        \foreach \px/\py in {268/31,300/23,333/26,283/52,321/49,343/67,292/72,310/91}{
+          \fill[paper,opacity=.11] (\px,\py) -- (\px+9,\py-5) -- (\px+20,\py+1)
+            -- (\px+7,\py+8) -- cycle;
+        }
+        \draw[kitchendoor,line width=1.15pt] (251,111) -- (372,113);
+        \draw[toast!76!kitchenwall,line width=.65pt] (258,121) -- (301,121);
+        \filldraw[draw=kitchendoor,fill=toast!24!kitchenwall,line width=.55pt]
+          (131,17) rectangle (182,66);
+        \draw[toast!56!kitchenwall,line width=.6pt] (148,51)
+          .. controls (144,37) and (167,27) .. (171,40);
+        % Seated student.
+        \draw[kitchendoor,line width=1.45pt] (24,138)
+          .. controls (11,208) and (24,244) .. (54,266) -- (105,273) -- (109,352) (54,266) -- (38,352);
+        \path[outline,fill=kitchendoor!73!denim] (51,218)
+          -- (116,207) .. controls (132,212) and (148,240) .. (151,254)
+          -- (106,262) -- (91,246) -- (64,249) -- cycle;
+        \def\kitchenshirt{(52,97)
+          .. controls (35,99) and (22,108) .. (25,131)
+          .. controls (27,156) and (40,181) .. (48,205)
+          -- (62,236) .. controls (89,231) and (120,221) .. (133,198)
+          .. controls (130,173) and (108,157) .. (100,137)
+          .. controls (94,121) and (88,105) .. (82,98) -- cycle}
+        \path[outline,fill=toast!71!kitchenwall] \kitchenshirt;
+        \begin{scope}
+          \clip \kitchenshirt;
+          \fill[pine!68!mint] (20,136) -- (110,111) -- (120,133) -- (29,164) -- cycle;
+          \fill[pine!85!kitchenwall] (32,170) -- (129,149) -- (137,165) -- (44,189) -- cycle;
+          \fill[kitchendoor,opacity=.24] (22,116)
+            .. controls (41,142) and (49,202) .. (82,229) -- (56,247) -- (12,222) -- cycle;
+        \end{scope}
+        \draw[ink,line width=.68pt] (46,139)
+          .. controls (59,158) and (48,183) .. (69,195)
+          .. controls (82,199) and (91,198) .. (100,201);
+        \begin{scope}[shift={(77,65)},x=1cm,y=1cm,scale=.33,rotate=-23]
+          \indiastudenthead{mint!59!kitchenwall}
+          \scoped[shift={(.07,-.12)}]{\indiastudentexpression}
+        \end{scope}
+        % Table and empty chairs.
+        \draw[kitchendoor,line width=1.5pt] (333,181)
+          .. controls (356,155) and (367,170) .. (357,225) -- (342,257)
+          -- (359,349) (342,257) -- (323,354);
+        \def\tabletop{(139,178) .. controls (171,170) and (270,162) .. (292,173) -- (322,197)}
+        \def\tablecloth{-- (310,319) -- (286,332) -- (284,267) -- (151,262) -- (128,312)
+          -- (109,299) -- cycle}
+        \path[outline,fill=orange!51!kitchenwall] \tabletop \tablecloth;
+        \filldraw[draw=kitchendoor,fill=toast!61!kitchenwall,line width=.8pt]
+          \tabletop -- (127,197) -- cycle;
+        \begin{scope}
+          \clip (127,197) -- (322,197) \tablecloth;
+          \foreach \px in {127,144,...,314}{
+            \draw[toast!62!kitchenwall,opacity=.38,line width=.48pt] (\px,194) -- (\px-11,330);
+          }
+          \foreach \py in {207,221,...,305}{
+            \draw[kitchendoor,opacity=.45,line width=.55pt] (108,\py) -- (322,\py);
+          }
+        \end{scope}
+        \filldraw[draw=kitchendoor,fill=toast!50!kitchenwall,line width=.58pt]
+          (163,168) -- (214,164) -- (226,174) -- (159,178) -- cycle;
+        \filldraw[draw=kitchendoor,fill=kitchendoor!85!ink,line width=.63pt]
+          (171,146) -- (211,143) -- (225,156) -- (220,169) -- (177,169) -- cycle;
+        \draw[kitchendoor,line width=.65pt] (216,149) -- (222,126);
+        \draw[toast!63!kitchenwall,line width=.85pt] (268,158) circle [radius=.11cm];
+        \filldraw[draw=kitchendoor,fill=toast!77!kitchenwall,line width=.65pt]
+          (241,152) -- (264,152) -- (261,174) -- (244,174) -- cycle;
+        \filldraw[draw=kitchendoor,fill=kitchendoor!86!orange,line width=1pt] (178,204)
+          .. controls (205,194) and (273,196) .. (291,204) -- (287,248) -- (183,249) -- cycle;
+        \filldraw[draw=kitchendoor,fill=kitchendoor!92!orange,line width=.8pt] (182,277)
+          -- (285,272) -- (296,289) -- (170,294) -- cycle;
+        \draw[kitchendoor,line width=1.65pt] (185,221) -- (168,357)
+          (285,221) -- (297,358) (183,305) -- (286,303);
+      \end{scope}
+
+      % Drained pool.
+      \begin{scope}[shift={(371,365)}]
+        \clip (0,0) rectangle (365,358);
+        \fill[paper!91!toast] (0,0) rectangle (365,358);
+        \fill[pine!73!ink] (-4,-5) -- (369,-5) -- (369,121) -- (-4,86) -- cycle;
+        \foreach \px/\py/\rx/\ry in {
+          13/28/32/18,47/50/33/32,95/8/30/28,117/51/44/35,
+          168/44/34/35,213/33/41/26,251/57/49/35,
+          293/32/36/24,339/72/35/34,364/29/46/35
+        }{
+          \fill[mint!22!pine,opacity=.62] (\px,\py) ellipse [x radius=\rx*.0117cm,y radius=\ry*.0117cm];
+        }
+        \draw[pine!44!ink,line width=1.35pt] (17,0) -- (59,93) (32,6) -- (68,67)
+          (130,-1) -- (146,85) (329,0) -- (306,98);
+        \draw[mint!36!pine,line width=.65pt] (61,48) -- (90,17) (143,62) -- (179,29)
+          (307,55) -- (347,24) (316,45) -- (298,20);
+
+        \path[outline,fill=pooltile] (-4,82) -- (370,117) -- (370,198) -- (-4,151) -- cycle;
+        \filldraw[draw=ink!70!pooltile,fill=toast!58!paper,line width=.7pt]
+          (-5,79) -- (369,112) -- (369,119) -- (-5,86) -- cycle;
+        \fill[pooltile!63!paper] (-5,86) -- (369,120) -- (369,129) -- (-5,95) -- cycle;
+        \draw[pooltile!65!ink,line width=.65pt] (-5,95) -- (369,129);
+        \draw[pooltile!69!ink,opacity=.62,line width=.47pt]
+          (-5,111) -- (369,146) (-5,128) -- (369,167) (-5,143) -- (369,185);
+        \foreach \px in {10,36,...,348}{
+          \draw[pooltile!60!ink,opacity=.63,line width=.44pt]
+            (\px,{87+.092*\px}) -- (\px,{95+.092*\px});
+          \draw[pooltile!69!ink,opacity=.42,line width=.45pt]
+            (\px,{102+.095*\px}) -- (\px+1,{151+.12*\px});
+        }
+        \draw[ink!55!pooltile,line width=.85pt] (188,104)
+          -- (193,119) -- (187,135) -- (189,149) -- (179,173);
+        \fill[toast!62!paper] (-4,151) -- (370,198) -- (370,209) -- (-4,162) -- cycle;
+        \draw[toast!45!ink,line width=.75pt] (-4,161) -- (370,208);
+        % Sunlit floor and foreground plant.
+        \fill[toast!25!paper] (-4,181) -- (370,308) -- (370,322) -- (-4,195) -- cycle;
+        \draw[toast!33!ink,opacity=.64,line width=.9pt] (-5,186)
+          .. controls (94,217) and (182,247) .. (257,274)
+          .. controls (301,290) and (340,302) .. (368,310);
+        \draw[toast!42!ink,line width=.65pt] (334,279) -- (367,283) (211,225) -- (236,224);
+        \fill[toast!32!ink] (-4,295) -- (116,361) -- (-4,361) -- cycle;
+        \draw[pine,line width=.85pt] (14,327)
+          .. controls (31,311) and (48,279) .. (65,266)
+          (24,311) -- (10,290) (39,300) -- (72,312);
+        \foreach \px/\py/\angle in {12/291/-28,31/288/38,20/307/-30,46/280/28,
+          59/265/19,67/274/-29,45/299/-35,71/310/35,86/319/8,12/319/-17}{
+          \begin{scope}[shift={(\px,\py)},rotate=\angle]
+            \fill[pine!70!mint] (0,0) .. controls (4,-8) and (15,-8) .. (21,2)
+              .. controls (15,7) and (5,9) .. (0,0);
+          \end{scope}
+        }
+        % Standing student.
+        \path[outline,fill=paper] (240,328) -- (253,327)
+          .. controls (258,334) and (267,335) .. (270,341)
+          .. controls (264,347) and (249,343) .. (239,339) -- cycle;
+        \path[outline,fill=paper] (257,326) -- (270,327)
+          .. controls (275,333) and (283,333) .. (284,339) -- (271,342) -- (256,337) -- cycle;
+        \path[outline,fill=denim] (242,224)
+          .. controls (251,226) and (270,223) .. (280,221) -- (277,266) -- (270,329) -- (256,331)
+          -- (254,281) -- (252,328) -- (237,330) -- (236,273) -- cycle;
+        \draw[pooltile!50!denim,line width=.65pt] (258,244) -- (254,281);
+        \path[outline,fill=shirtblue!23!paper] (252,156)
+          .. controls (244,160) and (238,167) .. (235,183) -- (232,205) -- (241,210)
+          .. controls (238,223) and (252,230) .. (265,230)
+          .. controls (286,230) and (285,218) .. (284,206) -- (279,166) -- (270,158) -- cycle;
+        \draw[pooltile!50!ink,line width=.6pt] (260,164) -- (270,180) -- (275,213)
+          (240,184) -- (250,190) -- (243,206);
+        \filldraw[draw=ink,fill=mint!84!ink,line width=.83pt] (232,199)
+          -- (243,204) .. controls (239,213) and (235,220) .. (244,221)
+          -- (244,228) .. controls (234,228) and (225,219) .. (228,213) -- cycle;
+        \begin{scope}[shift={(265,141)},x=1cm,y=1cm,scale=.207]
+          \indiastudenthead{mint!85!paper}
+          \scoped[shift={(.11,0)}]{\indiastudentexpression}
+        \end{scope}
+      \end{scope}
+      \draw[ink,line width=.74pt] (0,0) rectangle (736,723);
+    \end{scope}
+  }
+\end{scene}
+\end{frame}
+\endgroup
 \end{document}
